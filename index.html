@@ -1,0 +1,1200 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nordic Adventure - 我們的北歐自駕之旅</title>
+    <style>
+        :root {
+            --bg-color: #f3f0f7;
+            --card-bg: #fff;
+            --text-main: #2b2545;
+            --text-muted: #6e648c;
+            --primary-purple: #42327d;
+            --secondary-purple: #9b8bd4;
+            --tag-transport: #4d3b8f;
+            --tag-spot: #7a4fc7;
+            --tag-hotel: #f59e0b;
+            --edit-bg: #f8f6fb;
+            --title-bg: #e6e0f0; 
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'PingFang TC', 'Microsoft JhengHei', sans-serif; }
+        body { background-color: var(--bg-color); color: var(--text-main); line-height: 1.6; padding-bottom: 60px; }
+
+        .hero {
+            background-color: #e2d9eb;
+            background-image: linear-gradient(rgba(255,255,255,0.2), rgba(255,255,255,0.2)), url('https://images.unsplash.com/photo-1516466723877-e4ec1d736c8a?auto=format&fit=crop&q=100&w=2560');
+            background-size: cover;
+            background-position: center;
+            padding: 80px 20px 60px 20px;
+            display: flex;
+            align-items: flex-start;
+            gap: 40px;
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+            border-bottom: 2px solid #ddd;
+        }
+
+        .number-tag {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            width: 50px;
+            height: 50px;
+            background-color: #fff;
+            color: var(--primary-purple);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.8rem;
+            font-weight: bold;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            z-index: 20;
+        }
+
+        #hero-left { flex: 1; max-width: 500px; position: sticky; top: 40px; }
+        #hero-left h1 { font-size: 2.8rem; margin-bottom: 5px; color: var(--primary-purple); text-shadow: 1px 1px 0px #fff; }
+        #hero-left p { color: var(--text-main); font-size: 1.1rem; margin-bottom: 25px; font-weight: bold; background: rgba(255,255,255,0.6); display: inline-block; padding: 2px 8px; border-radius: 4px; }
+
+        .countdown-container { background-color: rgba(247, 244, 250, 0.9); padding: 20px; border: 1px solid #ddd; border-radius: 16px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); text-align: center; margin-bottom: 25px; }
+        .countdown-title { font-size: 0.9rem; color: var(--primary-purple); text-transform: uppercase; letter-spacing: 2px; margin-bottom: 15px; font-weight: bold; }
+        .countdown { display: flex; justify-content: center; gap: 15px; }
+        .time-box { background: rgba(66, 50, 125, 0.05); padding: 10px 12px; border-radius: 8px; min-width: 65px; }
+        .time-box .num { font-size: 1.8rem; font-weight: bold; color: var(--primary-purple); display: block; }
+        .time-box .label { font-size: 0.75rem; color: var(--text-muted); }
+
+        .tabs { display: flex; flex-wrap: wrap; gap: 10px; }
+        .tab-btn { background-color: #fff; color: var(--text-muted); border: 1px solid #ddd; padding: 10px 18px; border-radius: 30px; cursor: pointer; font-size: 1rem; font-weight: bold; transition: all 0.2s ease; }
+        .tab-btn.active { background: var(--primary-purple); color: #fff; border: none; box-shadow: 0 4px 10px rgba(66, 50, 125, 0.3); }
+
+        #hero-right { flex: 2; max-width: 800px; }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; animation: fadeIn 0.4s ease; }
+
+        .day-divider { background: var(--secondary-purple); color: #fff; display: inline-block; padding: 6px 16px; border-radius: 20px; font-size: 0.9rem; font-weight: bold; margin-bottom: 20px; margin-top: 25px; }
+        .day-divider:first-child { margin-top: 0; }
+
+        .timeline { position: relative; padding-left: 30px; margin-bottom: 10px; }
+        .timeline::before { content: ''; position: absolute; left: 5px; top: 10px; bottom: 0; width: 2px; background: var(--primary-purple); opacity: 0.3; }
+        .timeline-item { position: relative; margin-bottom: 30px; }
+        .timeline-dot { position: absolute; left: -30px; top: 6px; width: 12px; height: 12px; border-radius: 50%; background-color: var(--primary-purple); border: 3px solid var(--bg-color); z-index: 10; }
+        .time-tag { font-size: 0.9rem; color: var(--primary-purple); font-weight: bold; margin-bottom: 8px; display: block; }
+
+        .card { background-color: var(--card-bg); border-radius: 12px; padding: 20px; border: 1px solid #ddd; box-shadow: 0 4px 15px rgba(0,0,0,0.03); transition: transform 0.2s; }
+        .card:hover { transform: translateX(5px); border-color: var(--secondary-purple); }
+        .card-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px; gap: 10px; }
+        
+        .card-title { 
+            font-size: 1.05rem; 
+            color: var(--primary-purple); 
+            font-weight: bold; 
+            background-color: var(--title-bg); 
+            padding: 6px 12px; 
+            border-radius: 8px; 
+            display: inline-block;
+        }
+        
+        .badge { font-size: 0.7rem; padding: 4px 10px; border-radius: 20px; color: #fff; font-weight: bold; white-space: nowrap; }
+        .badge-transport { background-color: var(--tag-transport); }
+        .badge-spot { background-color: var(--tag-spot); }
+        .badge-hotel { background-color: var(--tag-hotel); }
+
+        .transport-details { list-style-type: none; padding-left: 5px; color: var(--text-muted); font-size: 0.95rem; }
+        .transport-details li { margin-bottom: 5px; }
+        .transport-details li strong { color: var(--text-main); }
+
+        .editable-note { margin-top: 10px; padding: 10px; background-color: var(--edit-bg); border: 1px dashed #ccc; border-radius: 8px; font-size: 0.9rem; color: var(--text-muted); outline: none; min-height: 40px; position: relative;}
+        .editable-note:focus { background-color: #fff; border-color: var(--primary-purple); color: var(--text-main); }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        @media (max-width: 768px) {
+            .hero { flex-direction: column; padding: 60px 15px 30px 15px; }
+            #hero-left { position: relative; top: 0; width: 100%; max-width: 100%; }
+            #hero-right { width: 100%; max-width: 100%; }
+            #hero-left h1 { font-size: 2rem; }
+            .tabs { justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="hero">
+        <div class="number-tag">3</div>
+        <div id="hero-left">
+            <h1> Nordic Adventure </h1>
+            <p>丹麥．挪威．冰島大冒險</p>
+            <div class="countdown-container">
+                <div class="countdown-title"> 距離冒險出發還有... </div>
+                <div class="countdown" id="countdown">
+                    <div class="time-box"><span class="num" id="days">00</span><span class="label">Days</span></div>
+                    <div class="time-box"><span class="num" id="hours">00</span><span class="label">Hours</span></div>
+                    <div class="time-box"><span class="num" id="minutes">00</span><span class="label">Min</span></div>
+                    <div class="time-box"><span class="num" id="seconds">00</span><span class="label">Sec</span></div>
+                </div>
+            </div>
+            <div class="tabs">
+                <button class="tab-btn" onclick="switchTab(this, 'traffic')">✈️ 交通</button>
+                <button class="tab-btn" onclick="switchTab(this, 'denmark')">🇩🇰 丹麥</button>
+                <button class="tab-btn" onclick="switchTab(this, 'norway')">🇳🇴 挪威</button>
+                <button class="tab-btn" onclick="switchTab(this, 'iceland')">🇮🇸 冰島</button>
+                <button class="tab-btn active" onclick="switchTab(this, 'shanghai')">🇨🇳 上海</button>
+            </div>
+        </div>
+        
+        <div id="hero-right">
+            
+            <div id="traffic" class="tab-content">
+                <div class="day-divider">7/5 - 啟程：台北 ➔ 上海</div>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <span class="time-tag">16:30 出發</span>
+                        <div class="card">
+                            <div class="card-header">
+                                <h3 class="card-title">桃園 TPE T2 ➔ 上海 PVG T1</h3>
+                                <span class="badge badge-transport">中華航空</span>
+                            </div>
+                            <ul class="transport-details">
+                                <li><strong>時間：</strong> 16:30 ➔ 18:35</li>
+                                <li><strong>班機：</strong> CI503</li>
+                                <li><strong>行李：</strong> 23 kg + 7 kg (手提)</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="day-divider">7/6 - 跨國轉機：上海 ➔ 杜拜 ➔ 丹麥</div>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <span class="time-tag">第一段飛行</span>
+                        <div class="card">
+                            <div class="card-header">
+                                <h3 class="card-title">上海 PVG ➔ 杜拜 DXB</h3>
+                                <span class="badge badge-transport">阿聯酋航空</span>
+                            </div>
+                            <ul class="transport-details">
+                                <li><strong>時間：</strong> 00:05 ➔ 04:45 (上午)</li>
+                                <li><strong>班機：</strong> EK303</li>
+                                <li><strong>行李：</strong> 35 kg</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <span class="time-tag">第二段飛行</span>
+                        <div class="card">
+                            <div class="card-header">
+                                <h3 class="card-title">杜拜 DXB ➔ 哥本哈根 CPH</h3>
+                                <span class="badge badge-transport">阿聯酋航空</span>
+                            </div>
+                            <ul class="transport-details">
+                                <li><strong>時間：</strong> 08:20 ➔ 13:15</li>
+                                <li><strong>班機：</strong> EK151</li>
+                                <li><strong>行李：</strong> 35 kg</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="day-divider">7/8 - 跨國渡輪：丹麥 ➔ 挪威</div>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <span class="time-tag">16:30 啟航</span>
+                        <div class="card">
+                            <div class="card-header">
+                                <h3 class="card-title">DFDS Terminalen ➔ 奧斯陸 OSLO</h3>
+                                <span class="badge badge-transport">DFDS 郵輪</span>
+                            </div>
+                            <ul class="transport-details">
+                                <li><strong>時間：</strong> 16:30 登船 ➔ 隔日 10:00 抵達</li>
+                                <li><strong>行李：</strong> 隨身攜帶上船</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="day-divider">7/15 - 極北飛行：挪威 ➔ 冰島</div>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <span class="time-tag">16:30 出發</span>
+                        <div class="card">
+                            <div class="card-header">
+                                <h3 class="card-title">奧斯陸 OSL ➔ 凱夫拉維克 KEF</h3>
+                                <span class="badge badge-transport">冰島航空</span>
+                            </div>
+                            <ul class="transport-details">
+                                <li><strong>時間：</strong> 16:30 ➔ 17:20</li>
+                                <li><strong>班機：</strong> FI323</li>
+                                <li><strong>行李：</strong> 23 kg + 10 kg (手提)</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="day-divider">7/20 - 告別冰島：冰島 ➔ 丹麥 ➔ 杜拜</div>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <span class="time-tag">第一段飛行</span>
+                        <div class="card">
+                            <div class="card-header">
+                                <h3 class="card-title">凱夫拉維克 KEF ➔ 哥本哈根 CPH T2</h3>
+                                <span class="badge badge-transport">冰島航空</span>
+                            </div>
+                            <ul class="transport-details">
+                                <li><strong>時間：</strong> 01:10 ➔ 06:20</li>
+                                <li><strong>班機：</strong> FI202</li>
+                                <li><strong>行李：</strong> 23 kg + 10 kg (手提)</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <span class="time-tag">第二段飛行</span>
+                        <div class="card">
+                            <div class="card-header">
+                                <h3 class="card-title">哥本哈根 CPH ➔ 杜拜 DXB</h3>
+                                <span class="badge badge-transport">阿聯酋航空</span>
+                            </div>
+                            <ul class="transport-details">
+                                <li><strong>時間：</strong> 15:15 ➔ 23:45</li>
+                                <li><strong>班機：</strong> EK152</li>
+                                <li><strong>行李：</strong> 35 kg</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="day-divider">7/21 - 回程亞洲：杜拜 ➔ 上海</div>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <span class="time-tag">02:50 出發</span>
+                        <div class="card">
+                            <div class="card-header">
+                                <h3 class="card-title">杜拜 DXB ➔ 上海 PVG</h3>
+                                <span class="badge badge-transport">阿聯酋航空</span>
+                            </div>
+                            <ul class="transport-details">
+                                <li><strong>時間：</strong> 02:50 ➔ 15:30</li>
+                                <li><strong>班機：</strong> EK302</li>
+                                <li><strong>行李：</strong> 35 kg</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="day-divider">7/24 - 最終航段：上海 ➔ 台北</div>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <span class="time-tag">12:05 出發</span>
+                        <div class="card">
+                            <div class="card-header">
+                                <h3 class="card-title">上海 PVG T1 ➔ 桃園 TPE T2</h3>
+                                <span class="badge badge-transport">中華航空</span>
+                            </div>
+                            <ul class="transport-details">
+                                <li><strong>時間：</strong> 12:05 ➔ 14:05</li>
+                                <li><strong>班機：</strong> CI502</li>
+                                <li><strong>行李：</strong> 23 kg + 7 kg (手提)</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+             <div id="denmark" class="tab-content">
+                <div class="day-divider">7/6 - Day 1 抵達與放鬆日</div>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <span class="time-tag">13:00 - 14:30</span>
+                        <div class="card">
+                            <div class="card-header">
+                                <h3 class="card-title">抵達與入住 Generator Copenhagen</h3>
+                                <span class="badge badge-hotel">住宿</span>
+                            </div>
+                            <ul class="transport-details">
+                                <li><strong>🚇 交通：</strong> 機場出發，搭捷運 M2 線到 Kongens Nytorv 站。出站步行約 7 分鐘到飯店。</li>
+                                <li><strong>💡 重點：</strong> 剛下飛機不要太累去亂走走也好</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <span class="time-tag">15:30 - 16:30</span>
+                        <div class="card">
+                            <div class="card-header">
+                                <h3 class="card-title">Strøget 步行街 ＆ 樂高旗艦店</h3>
+                                <span class="badge badge-spot">景點</span>
+                            </div>
+                            <ul class="transport-details">
+                                <li><strong>🚶‍♂️ 交通：</strong> 步行 10 分鐘</li>
+                                <li><strong>💡 重點：</strong> 有illum跟客製化樂高喔</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <span class="time-tag">16:30 - 17:30</span>
+                        <div class="card">
+                            <div class="card-header">
+                                <h3 class="card-title">新港 (Nyhavn) 發呆拍照</h3>
+                                <span class="badge badge-spot">景點</span>
+                            </div>
+                            <ul class="transport-details">
+                                <li><strong>🚶‍♂️ 交通：</strong> 步行街散步到新港大概 10 分鐘。</li>
+                                <li><strong>💡 重點：</strong> 買杯飲料坐岸邊，或是有些海鮮拼盤感覺很好吃 </li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <span class="time-tag">17:30 - 18:30</span>
+                        <div class="card">
+                            <div class="card-header">
+                                <h3 class="card-title">阿美琳堡宮 (Amalienborg Palace)</h3>
+                                <span class="badge badge-spot">景點</span>
+                            </div>
+                            <ul class="transport-details">
+                                <li><strong>🚶‍♂️ 交通：</strong> 從新港步行 10 分鐘。</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <span class="time-tag">18:30 - 20:00</span>
+                        <div class="card">
+                            <div class="card-header">
+                                <h3 class="card-title">晚餐大吃漢堡 Gasoline Grill</h3>
+                                <span class="badge badge-spot">吃飯</span>
+                            </div>
+                            <ul class="transport-details">
+                                <li><strong>🚶‍♂️ 交通：</strong> 有兩家，可以去橋對面或是飯店附近的</li>
+                                <li><strong>🍽️ 大吃：</strong> Hot Chicken Sandwich或是Original</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="day-divider">7/7 - Day 2</div>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <span class="time-tag">09:30 - 10:45</span>
+                        <div class="card">
+                            <div class="card-header">
+                                <h3 class="card-title">睡到自然醒然後去吃麵包</h3>
+                                <span class="badge badge-spot">吃飯</span>
+                            </div>
+                            <ul class="transport-details">
+                                <li><strong>🚶‍♂️ 交通：</strong> Andersen Bakery 或 Hart Bageri 或 BUKA</li>
+                                <li><strong>🍽️ 必吃：</strong> Hart Bageri 的豆蔻捲，或 Andersen Bakery 的丹麥肉桂捲、可頌。</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <span class="time-tag">11:00 - 13:00</span>
+                        <div class="card">
+                            <div class="card-header">
+                                <h3 class="card-title">羅森堡城堡 ＆ 國王花園 ➔ 圓塔</h3>
+                                <span class="badge badge-spot">景點</span>
+                            </div>
+                            <ul class="transport-details">
+                                <li><strong>🚶‍♂️ 交通：</strong> 離飯店超近我們可以散步去</li>
+                                <li><strong>逛完花園後，散步去圓塔</strong> </li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <span class="time-tag">13:15 - 14:30</span>
+                        <div class="card">
+                            <div class="card-header">
+                                <h3 class="card-title">午餐：Restaurant Schønnemann</h3>
+                                <span class="badge badge-spot">吃飯</span>
+                            </div>
+                            <ul class="transport-details">
+                                <li><strong>🚶‍♂️ 交通：</strong> 圓塔附近步行約 3 分鐘但要提前官網訂位 </li>
+                                <li><strong>🍽️ 必吃：</strong> Flæskesteg (丹麥脆皮烤豬肉) 或 Stegt rødspætte (香煎比目魚) 三明治</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <span class="time-tag">15:00 - 16:00</span>
+                        <div class="card">
+                            <div class="card-header">
+                                <h3 class="card-title">皇家圖書館 </h3>
+                                <span class="badge badge-spot">景點</span>
+                            </div>
+                            <ul class="transport-details">
+                                <li><strong>🚇 交通：</strong> 去Nørreport 站搭捷運 M3/M4 線到 Gammel Strand 站</li>
+                                <li><strong> 姵姵指定 ! </strong> </li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <span class="time-tag">16:00 - 18:30</span>
+                        <div class="card">
+                            <div class="card-header">
+                                <h3 class="card-title">Kastellet (五角星要塞) ＆ 小美人魚</h3>
+                                <span class="badge badge-transport">景點</span>
+                            </div>
+                            <ul class="transport-details">
+                                <li><strong>⛴️ 交通：</strong> 可以搭 Harbour Bus！從圖書館旁碼頭搭到 Nordre Toldbod。</li>
+                                <li><strong>🍽️ 晚餐：</strong> 傍晚從 Østerport 站搭捷運回市區再看看。</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="day-divider">7/8 - Day 3 DFDS 登船日</div>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <span class="time-tag">09:00 - 11:00</span>
+                        <div class="card">
+                            <div class="card-header">
+                                <h3 class="card-title"> Torvehallerne </h3>
+                                <span class="badge badge-spot">吃飯</span>
+                            </div>
+                            <ul class="transport-details">
+                                <li><strong>🚶‍♂️ 交通：</strong> 寄放行李，去 Nørreport 站旁的玻璃市場。</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <span class="time-tag">11:30 - 12:45</span>
+                        <div class="card">
+                            <div class="card-header">
+                                <h3 class="card-title">午餐：DØP </h3>
+                                <span class="badge badge-spot">吃飯</span>
+                            </div>
+                            <ul class="transport-details">
+                                <li><strong>🚶‍♂️ 交通：</strong> 散步 5-7 分鐘到圓塔旁邊的 DØP 攤位。</li>
+                                <li><strong>🍽️ 必吃：</strong> 兩份烤豬肉熱狗 吃完慢慢散步回 Generator 拿行李。</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <span class="time-tag">12:45 - 14:00</span>
+                        <div class="card">
+                            <div class="card-header">
+                                <h3 class="card-title">前往 DFDS 碼頭登船</h3>
+                                <span class="badge badge-transport">移動</span>
+                            </div>
+                            <ul class="transport-details">
+                                <li><strong>🚕 交通：</strong> 帶著行李搭乘捷運、Uber 或 Bolt 去碼頭。</li>
+                                <li><strong>14:00 前登船，出發前往挪威！</strong> </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="norway" class="tab-content">
+                <div class="day-divider">7/9 - Day 1 抵達奧斯陸 (Oslo)</div>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <span class="time-tag">下午抵達</span>
+                        <div class="card">
+                            <div class="card-header">
+                                <h3 class="card-title">奧斯陸歌劇院 (Opera House)</h3>
+                                <span class="badge badge-spot">景點</span>
+                            </div>
+                            <ul class="transport-details">
+                                <li><strong> 附近很多吃的喔 </strong> </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="day-divider">7/10 - Day 2 奧斯陸城市漫遊</div>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <span class="time-tag">上午行程</span>
+                        <div class="card">
+                            <div class="card-header">
+                                <h3 class="card-title">維格蘭雕塑公園 (Vigeland Park)</h3>
+                                <span class="badge badge-spot">景點</span>
+                            </div>
+                            <ul class="transport-details">
+                                <li><strong>💡 生死柱</strong> </li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <span class="time-tag">下午行程</span>
+                        <div class="card">
+                            <div class="card-header">
+                                <h3 class="card-title">孟克美術館 ➔ Aker Brygge</h3>
+                                <span class="badge badge-spot">景點</span>
+                            </div>
+                            <ul class="transport-details">
+                                <li><strong> 可以看孟克的吶喊。傍晚去 Aker Brygge 港口區散步</strong> 那邊有很多露天餐廳可以吃飯</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="day-divider">7/11 - Day 3 挪威縮影 (Norway in a Nutshell)</div>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <span class="time-tag">08:23 - 12:00</span>
+                        <div class="card">
+                            <div class="card-header">
+                                <h3 class="card-title">Bergensbanen：Oslo ➔ Myrdal</h3>
+                                <span class="badge badge-transport">火車</span>
+                            </div>
+                            <ul class="transport-details">
+                                <li><strong>🚆 交通：</strong> 08:23 從奧斯陸中央車站出發 </li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <span class="time-tag">13:24 - 14:22</span>
+                        <div class="card">
+                            <div class="card-header">
+                                <h3 class="card-title">Flåmsbana：Myrdal ➔ Flåm</h3>
+                                <span class="badge badge-transport">火車</span>
+                            </div>
+                            <ul class="transport-details">
+                                <li><strong>🚆 交通：</strong> 世界最陡峭的標準軌距鐵路。中間會停靠 Kjosfossen 瀑布讓大家下車拍照。</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <span class="time-tag">15:00 - 17:00</span>
+                        <div class="card">
+                            <div class="card-header">
+                                <h3 class="card-title">峽灣遊船：Flåm ➔ Gudvangen</h3>
+                                <span class="badge badge-transport">船班</span>
+                            </div>
+                            <ul class="transport-details">
+                                <li><strong>⛴️ 交通：</strong> 納柔伊峽灣 (Nærøyfjord)。</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <span class="time-tag">傍晚</span>
+                        <div class="card">
+                            <div class="card-header">
+                                <h3 class="card-title">接駁巴士：Gudvangen ➔ Voss</h3>
+                                <span class="badge badge-transport">巴士</span>
+                            </div>
+                            <ul class="transport-details">
+                                <li><strong>🚌 交通：</strong> 搭乘接駁巴士去 Voss。</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="day-divider">7/12 - Day 4 Voss 挑戰與前往卑爾根</div>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <span class="time-tag">上午行程</span>
+                        <div class="card">
+                            <div class="card-header">
+                                <h3 class="card-title">Voss 激流泛舟 (White Water Rafting)</h3>
+                                <span class="badge badge-spot">景點</span>
+                            </div>
+                            <ul class="transport-details">
+                                <li><strong>⚠️ 要先預訂，不知道要不要泳衣</strong> </li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <span class="time-tag">傍晚移動</span>
+                        <div class="card">
+                            <div class="card-header">
+                                <h3 class="card-title">區域火車：Voss ➔ Bergen</h3>
+                                <span class="badge badge-transport">火車</span>
+                            </div>
+                            <ul class="transport-details">
+                                <li><strong>🚆 交通：</strong> 車程約 1 小時 15 分鐘，到卑爾根。</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="day-divider">7/13 - Day 5 卑爾根：歷史與海鮮</div>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <span class="time-tag">全天行程</span>
+                        <div class="card">
+                            <div class="card-header">
+                                <h3 class="card-title">布呂根 (Bryggen) ➔ 魚市場</h3>
+                                <span class="badge badge-spot">景點</span>
+                            </div>
+                            <ul class="transport-details">
+                                <li><strong>💡 去看彩色木屋 Bryggen，中午在魚市場吃現烤螃蟹或燻鮭魚。</strong> </li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <span class="time-tag">傍晚行程</span>
+                        <div class="card">
+                            <div class="card-header">
+                                <h3 class="card-title">佛羅恩山纜車 (Fløibanen)</h3>
+                                <span class="badge badge-spot">景點</span>
+                            </div>
+                            <ul class="transport-details">
+                                <li><strong>搭纜車上山，可以看港灣市景</strong> </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="day-divider">7/14 - Day 6 卑爾根 ➔ 夜間臥鋪回奧斯陸</div>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <span class="time-tag">白天</span>
+                        <div class="card">
+                            <div class="card-header">
+                                <h3 class="card-title">隨便走走</h3>
+                                <span class="badge badge-spot">放鬆</span>
+                            </div>
+                            <ul class="transport-details">
+                                <li><strong> 可以去逛逛當地的超市補給明天的必需品，或是在港口找間咖啡廳發呆 </strong> </li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <span class="time-tag">23:01 發車</span>
+                        <div class="card">
+                            <div class="card-header">
+                                <h3 class="card-title">夜間臥鋪火車：Bergen ➔ Oslo</h3>
+                                <span class="badge badge-transport">夜宿鐵道</span>
+                            </div>
+                            <ul class="transport-details">
+                                <li><strong>🚆 交通：</strong> 23:01 卑爾根車站發車，隔日 06:30 抵達奧斯陸。</li>
+                                <li><strong>Carriage 4 , cpmpartment 81/85 </strong></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="day-divider">7/15 - Day 7 回到奧斯陸 ➔ 飛往冰島</div>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <span class="time-tag">06:30 抵達</span>
+                        <div class="card">
+                            <div class="card-header">
+                                <h3 class="card-title">奧斯陸清晨休息 ➔ 前往機場</h3>
+                                <span class="badge badge-transport">移動</span>
+                            </div>
+                            <ul class="transport-details">
+                                <li><strong>💡 行程：</strong> 可以在奧斯陸車站附近吃個早餐，下午 16:30 準備搭機前往冰島！</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="iceland" class="tab-content">
+                <div class="day-divider">7/15 - Day 1 抵達</div>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <span class="time-tag">17:20 - 18:30</span>
+                        <div class="card">
+                            <div class="card-header">
+                                <h3 class="card-title">抵達與 Blue Car Rental 取車</h3>
+                                <span class="badge badge-transport">交通</span>
+                            </div>
+                            <ul class="transport-details">
+                                <li><strong>🛬 抵達：</strong> 17:20 KEF 落地</li>
+                                <li><strong>🚗 取車：</strong>  Blue Car 取車，在機場旁邊</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <span class="time-tag">19:00 - 20:00</span>
+                        <div class="card">
+                            <div class="card-header">
+                                <h3 class="card-title">小豬超市 ➔ 入住 Airbnb</h3>
+                                <span class="badge badge-spot">住宿</span>
+                            </div>
+                            <ul class="transport-details">
+                                <li><strong>🛒 補給：</strong> 19:00 開車前往雷克雅維克，可以順路停小豬超市 </li>
+                                <li><strong>🏠 住宿：</strong> 入住</li>
+                                <li><strong>🚗 車程：</strong>  開車約 1 小時。</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="day-divider">7/16 - Day 2 斯奈山半島</div>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <span class="time-tag">08:30 - 10:45</span>
+                        <div class="card">
+                            <div class="card-header">
+                                <h3 class="card-title">出發 ➔ Ytri Tunga 海豹沙灘</h3>
+                                <span class="badge badge-spot">景點</span>
+                            </div>
+                            <ul class="transport-details">
+                                <li><strong>🚗 行程：</strong> 08:30 從市區出發，約 10:45 抵達海豹沙灘</li>
+                                <li><strong>⚠️ 車程大約 2 小時 15 分鐘</strong></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <span class="time-tag">12:30 抵達</span>
+                        <div class="card">
+                            <div class="card-header">
+                                <h3 class="card-title">黑教堂 (Búðakirkja)</h3>
+                                <span class="badge badge-spot">景點</span>
+                            </div>
+                            <ul class="transport-details">
+                                <li><strong> 附近有一些小餐廳跟餐車可以吃飯飯喔 </strong> </li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <span class="time-tag">14:00 抵達</span>
+                        <div class="card">
+                            <div class="card-header">
+                                <h3 class="card-title">紅房子 (Ingjaldshólskirkja)</h3>
+                                <span class="badge badge-spot">景點</span>
+                            </div>
+                            <ul class="transport-details">
+                                <li><strong>💡 景點：</strong> 視力檢查的房子! </li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <span class="time-tag">15:30 - 18:00</span>
+                        <div class="card">
+                            <div class="card-header">
+                                <h3 class="card-title">返回市區晃晃 ＆ 晚餐</h3>
+                                <span class="badge badge-spot">景點</span>
+                            </div>
+                            <ul class="transport-details">
+                                <li><strong>🚗 行程：</strong> 15:30 啟程折返，18:00 回到市區</li>
+                                <li><strong>🚗 車程預估：</strong>  總開車約 5 小時 30 分鐘。</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="day-divider">7/17 - Day 3 裂谷浮潛與直奔南岸</div>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <span class="time-tag">09:30 - 11:30</span>
+                        <div class="card">
+                            <div class="card-header">
+                                <h3 class="card-title">前往辛格韋德利國家公園 ➔ 浮潛報到</h3>
+                                <span class="badge badge-transport">景點</span>
+                            </div>
+                            <ul class="transport-details">
+                                <li><strong>🚗 行程：</strong> 吃完早餐後開車出發，11:30 抵達 Meet Point </li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <span class="time-tag">12:00 - 15:00</span>
+                        <div class="card">
+                            <div class="card-header">
+                                <h3 class="card-title"> Silfra 浮潛</h3>
+                                <span class="badge badge-spot">浮潛</span>
+                            </div>
+                            <ul class="transport-details">
+                                <li><strong>記得帶保暖衣物喔</strong> </li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <span class="time-tag">15:45 抵達</span>
+                        <div class="card">
+                            <div class="card-header">
+                                <h3 class="card-title">Kerið (火口湖)</h3>
+                                <span class="badge badge-spot">景點</span>
+                            </div>
+                            <ul class="transport-details">
+                                <li><strong>💡 我覺得可去可不去看體力! </strong></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <span class="time-tag">17:00 - 18:00</span>
+                        <div class="card">
+                            <div class="card-header">
+                                <h3 class="card-title">塞爾福斯補給 ➔ 入住 Rauðuskriður</h3>
+                                <span class="badge badge-hotel">住宿</span>
+                            </div>
+                            <ul class="transport-details">
+                                <li><strong>🛒 補給：</strong> 17:00  Selfoss 補齊接下來兩天的食材</li>
+                                <li><strong>🏠 住宿：</strong> 18:00 提早入住 Rauðuskriður</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="day-divider">7/18 - Day 4 冰河湖</div>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <span class="time-tag">09:00 - 10:00</span>
+                        <div class="card">
+                            <div class="card-header">
+                                <h3 class="card-title">出發往東 ➔ 維克鎮 (Vík)</h3>
+                                <span class="badge badge-transport">移動</span>
+                            </div>
+                            <ul class="transport-details">
+                                <li><strong>🚗 行程：</strong> 停靠維克鎮休息，可順便在這裡的超市或餐廳吃飯</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <span class="time-tag">13:00 抵達</span>
+                        <div class="card">
+                            <div class="card-header">
+                                <h3 class="card-title">Jökulsárlón (冰河湖) 與鑽石冰沙灘</h3>
+                                <span class="badge badge-spot">景點</span>
+                            </div>
+                            <ul class="transport-details">
+                                <li><strong>💡冰川! 或是可以去騎馬</strong> </li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <span class="time-tag">16:00 - 17:30</span>
+                        <div class="card">
+                            <div class="card-header">
+                                <h3 class="card-title">啟程折返 ➔ 入住 Maddis</h3>
+                                <span class="badge badge-hotel">住宿</span>
+                            </div>
+                            <ul class="transport-details">
+                                <li><strong>🚗 行程：</strong> 16:00 往西開回住宿方向。</li>
+                                <li><strong>🏠 住宿：</strong> 17:30 抵達教堂城 (Kirkjubæjarklaustur) 附近的住宿點休息。</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="day-divider">7/19 - Day 5 瀑布溫泉跟溫泉</div>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <span class="time-tag">10:30 - 11:30</span>
+                        <div class="card">
+                            <div class="card-header">
+                                <h3 class="card-title">退房 ➔ Systrakaffi 早午餐</h3>
+                                <span class="badge badge-spot">美食</span>
+                            </div>
+                            <ul class="transport-details">
+                                <li><strong>🍽️ 行程：</strong> 離開 Maddis，在隔壁鎮上的餐廳吃點鮭魚或雞肉料理墊胃。</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <span class="time-tag">11:30 - 14:30</span>
+                        <div class="card">
+                            <div class="card-header">
+                                <h3 class="card-title">大自然農場公路旅行</h3>
+                                <span class="badge badge-transport">自駕</span>
+                            </div>
+                            <ul class="transport-details">
+                                <li><strong>🚗 行程：</strong> 走 1 號公路轉 30 號公路</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <span class="time-tag">14:30 - 16:30</span>
+                        <div class="card">
+                            <div class="card-header">
+                                <h3 class="card-title">黃金瀑布 (Gullfoss) & 間歇泉 (Geysir)</h3>
+                                <span class="badge badge-spot">景點</span>
+                            </div>
+                            <ul class="transport-details">
+                                <li><strong>💡 重點：</strong> 看完瀑布後，在間歇泉遊客中心吃炸魚薯條或披薩</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <span class="time-tag">16:30 - 20:30</span>
+                        <div class="card">
+                            <div class="card-header">
+                                <h3 class="card-title">開往藍湖 ➔ 藍湖溫泉 (Blue Lagoon)</h3>
+                                <span class="badge badge-spot">放鬆</span>
+                            </div>
+                            <ul class="transport-details">
+                                <li><strong>🚗 路線：</strong> 走 37 號接 36 號公路，繞經國家公園外圍直達藍湖。</li>
+                                <li><strong>♨️ 泡湯：</strong> 18:30 開始泡湯加洗頭洗澡</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <span class="time-tag">21:00 - 21:30</span>
+                        <div class="card">
+                            <div class="card-header">
+                                <h3 class="card-title">Blue Car 還車 ➔ 抵達航廈</h3>
+                                <span class="badge badge-transport">景點</span>
+                            </div>
+                            <ul class="transport-details">
+                                <li><strong>🚗 還車：</strong> 21:00 抵達租車公司還車，21:30 抵達航廈準備搭機</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="shanghai" class="tab-content active">
+                
+                <div class="day-divider">7/21 - Day 1 抵達魔都上海</div>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <span class="time-tag">15:30 落地</span>
+                        <div class="card">
+                            <div class="card-header">
+                                <h3 class="card-title">抵達浦東機場 ➔ 飯店放行李</h3>
+                                <span class="badge badge-transport">移動</span>
+                            </div>
+                            <ul class="transport-details">
+                                <li><strong>🛬 抵達：</strong> 15:30 降落上海浦東機場 (PVG)。</li>
+                                <li><strong>🚇 交通：</strong> 搭乘地鐵前往市區飯店 Check-in。</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <span class="time-tag">住宿</span>
+                        <div class="card">
+                            <div class="card-header">
+                                <h3 class="card-title">建國璞隱</h3>
+                                <span class="badge badge-transport">住宿</span>
+                            </div>
+                            <ul class="transport-details">
+                                <li><strong>可以先訂包裹、訂外賣我想喝密雪冰城!</strong></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <span class="time-tag">晚上</span>
+                        <div class="card">
+                            <div class="card-header">
+                                <h3 class="card-title">外灘夜景 ＆ 晚餐</h3>
+                                <span class="badge badge-spot">景點</span>
+                            </div>
+                            <ul class="transport-details">
+                                <li><strong>剛到上海先去外灘看東方明珠，找間餐廳吃晚餐</strong></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="day-divider">7/22 - Day 2 江南、蟹黃麵與海綿寶寶！</div>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <span class="time-tag">上午</span>
+                        <div class="card">
+                            <div class="card-header">
+                                <h3 class="card-title">豫園老街</h3>
+                                <span class="badge badge-spot">景點</span>
+                            </div>
+                            <ul class="transport-details">
+                                <li><strong>在九曲橋與明代園林</strong> </li>
+                            </ul>
+                            
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <span class="time-tag">中午</span>
+                        <div class="card">
+                            <div class="card-header">
+                                <h3 class="card-title">午餐</h3>
+                                <span class="badge badge-spot">吃飯</span>
+                            </div>
+                            <ul class="transport-details">
+                                <li><strong>裕興記麵館 (人民廣場店)</strong> 我想吃蟹黃拌麵跟霸王茶姬 </li>
+                            </ul>
+                            
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <span class="time-tag">下午</span>
+                        <div class="card">
+                            <div class="card-header">
+                                <h3 class="card-title">靜安嘉里中心：海綿寶寶</h3>
+                                <span class="badge badge-spot">景點</span>
+                            </div>
+                            <ul class="transport-details">
+                                <li><strong>🚇 交通：</strong> 搭乘地鐵 2 號線兩站直達</li>
+                                <li><strong>可以拍海綿寶寶拍貼 !</strong> </li>
+                            </ul>
+                            
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <span class="time-tag">晚上</span>
+                        <div class="card">
+                            <div class="card-header">
+                                <h3 class="card-title">浦東陸家嘴 </h3>
+                                <span class="badge badge-spot">夜景</span>
+                            </div>
+                            <ul class="transport-details">
+                                <li><strong>🚇 交通：</strong> 搭地鐵或是打車都很便宜</li>
+                                
+                            </ul>
+                           
+                        </div>
+                    </div>
+                </div>
+
+                <div class="day-divider">7/23 - Day 3 </div>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <span class="time-tag">上午</span>
+                        <div class="card">
+                            <div class="card-header">
+                                <h3 class="card-title">人民廣場周邊 ＆ 伴手禮</h3>
+                                <span class="badge badge-spot">景點</span>
+                            </div>
+                            <ul class="transport-details">
+                                <li><strong>🛍️ 行程：</strong> 悠閒逛街或到咖啡廳，順便買一些伴手禮。</li>
+                            </ul>
+                            
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <span class="time-tag">下午</span>
+                        <div class="card">
+                            <div class="card-header">
+                                <h3 class="card-title">退房 ➔ 入住上海溢喜小院</h3>
+                                <span class="badge badge-hotel">住宿</span>
+                            </div>
+                            <ul class="transport-details">
+                                <li><strong>🏠 住宿：上海溢喜小院</strong> 有附早餐喔 </li>
+                            </ul>
+                            
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <span class="time-tag">晚上</span>
+                        <div class="card">
+                            <div class="card-header">
+                                <h3 class="card-title">周邊晚餐 ＆ 預約接駁</h3>
+                                <span class="badge badge-spot">吃飯</span>
+                            </div>
+                            <ul class="transport-details">
+                                <li><strong>🍽️ 晚餐：</strong> 在飯店周邊簡單用餐並提早休息。</li>
+                                <li><strong>⚠️ 重要：</strong> 在辦理入住時，就先向櫃檯預約好隔天接駁專車！</li>
+                            </ul>
+                           
+                        </div>
+                    </div>
+                </div>
+
+                <div class="day-divider">7/24 - Day 4 回家回家</div>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <span class="time-tag">早上出發</span>
+                        <div class="card">
+                            <div class="card-header">
+                                <h3 class="card-title">前往機場 ➔ 飛回台灣</h3>
+                                <span class="badge badge-transport">航班</span>
+                            </div>
+                            <ul class="transport-details">
+                                <li><strong>🚗 交通：</strong> 接駁車前往浦東機場 T1</li>
+                                <li><strong>🛫 航班：</strong> 12:05 中華航空 CI502，14:05 抵達台灣 TPE。</li>
+                            </ul>
+                            
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        const departureDate = new Date("2026-07-05T16:30:00").getTime();
+        const timer = setInterval(() => {
+            const now = new Date().getTime();
+            const distance = departureDate - now;
+            if (distance < 0) {
+                clearInterval(timer);
+                document.getElementById("countdown").innerHTML = "<b>冒險開始！🚀</b>";
+                return;
+            }
+            document.getElementById("days").innerText = Math.floor(distance / (86400000)).toString().padStart(2, '0');
+            document.getElementById("hours").innerText = Math.floor((distance % 86400000) / 3600000).toString().padStart(2, '0');
+            document.getElementById("minutes").innerText = Math.floor((distance % 3600000) / 60000).toString().padStart(2, '0');
+            document.getElementById("seconds").innerText = Math.floor((distance % 60000) / 1000).toString().padStart(2, '0');
+        }, 1000);
+
+        function switchTab(btn, countryId) {
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(t => t.classList.remove('active'));
+            document.getElementById(countryId).classList.add('active');
+            btn.classList.add('active');
+            window.scrollTo({top: 0, behavior: 'smooth'});
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            document.querySelectorAll('.editable-note').forEach(note => {
+                const noteId = note.id;
+                const saved = localStorage.getItem(noteId);
+                if (saved) note.innerHTML = saved;
+                note.addEventListener('input', () => localStorage.setItem(noteId, note.innerHTML));
+            });
+        });
+    </script>
+</body>
+</html>
